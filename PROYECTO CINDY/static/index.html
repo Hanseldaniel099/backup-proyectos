@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiberus · Calendario Cumpleaños 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:    #003087;
+    --cyan:    #00AEEF;
+    --cyan2:   #00c6ff;
+    --white:   #ffffff;
+    --bg:      #f0f4f8;
+    --card:    #ffffff;
+    --dark:    #0a1628;
+    --muted:   #64748b;
+    --border:  #dde3ed;
+    --danger:  #ef4444;
+    --success: #10b981;
+    --alt:     #ebf4fb;
+    --shadow:  0 4px 24px rgba(0,48,135,.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, var(--blue) 0%, #00529b 100%);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    box-shadow: 0 2px 20px rgba(0,48,135,.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: white;
+    letter-spacing: -.5px;
+  }
+  .logo span { color: var(--cyan); }
+  .header-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,.55);
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .header-right { display: flex; gap: 10px; }
+
+  /* ── Botones principales ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 10px; border: none;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500; transition: all .18s;
+    text-decoration: none; white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--cyan); color: white;
+    box-shadow: 0 2px 12px rgba(0,174,239,.35);
+  }
+  .btn-primary:hover { background: var(--cyan2); transform: translateY(-1px); box-shadow: 0 4px 18px rgba(0,174,239,.45); }
+  .btn-outline {
+    background: rgba(255,255,255,.1); color: white;
+    border: 1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(6px);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.2); transform: translateY(-1px); }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-danger:hover { background: #dc2626; }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--bg); color: var(--dark); }
+  .btn-success { background: var(--success); color: white; }
+  .btn-success:hover { background: #059669; }
+  .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 7px; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+
+  /* ── Nav tabs ── */
+  .nav-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; gap: 4px;
+  }
+  .nav-tab {
+    padding: 16px 20px; font-size: 14px; font-weight: 500;
+    color: var(--muted); cursor: pointer; border: none; background: none;
+    border-bottom: 3px solid transparent; transition: all .18s;
+    font-family: 'DM Sans', sans-serif; display: flex; align-items: center; gap: 8px;
+  }
+  .nav-tab:hover { color: var(--blue); }
+  .nav-tab.active { color: var(--blue); border-bottom-color: var(--cyan); font-weight: 600; }
+
+  /* ── Layout ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 40px; }
+
+  /* ── Stats cards ── */
+  .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card {
+    background: white; border-radius: 14px; padding: 20px 24px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .stat-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .stat-icon.blue { background: #dbeafe; }
+  .stat-icon.cyan { background: #e0f6ff; }
+  .stat-icon.green { background: #d1fae5; }
+  .stat-icon.orange { background: #fef3c7; }
+  .stat-value { font-family: 'Syne',sans-serif; font-size: 28px; font-weight: 800; color: var(--dark); line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  /* ── Toolbar ── */
+  .toolbar {
+    background: white; border-radius: 14px; padding: 16px 20px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .search-box {
+    flex: 1; min-width: 200px; position: relative;
+  }
+  .search-box input {
+    width: 100%; padding: 10px 16px 10px 40px; border: 1px solid var(--border);
+    border-radius: 9px; font-size: 14px; font-family: 'DM Sans',sans-serif;
+    outline: none; transition: border .18s; background: var(--bg);
+  }
+  .search-box input:focus { border-color: var(--cyan); background: white; }
+  .search-box .icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; }
+  .filter-select {
+    padding: 10px 14px; border: 1px solid var(--border); border-radius: 9px;
+    font-size: 14px; font-family: 'DM Sans',sans-serif; background: var(--bg);
+    outline: none; cursor: pointer; transition: border .18s;
+  }
+  .filter-select:focus { border-color: var(--cyan); }
+
+  /* ── Tabla ── */
+  .table-card {
+    background: white; border-radius: 14px;
+    box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden;
+  }
+  .table-header {
+    padding: 16px 24px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .table-title { font-family: 'Syne',sans-serif; font-weight: 700; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: #f8fafc; }
+  th {
+    padding: 12px 20px; text-align: left; font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px; color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 14px 20px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+  tbody tr:hover { background: #fafcff; }
+  tbody tr:last-child td { border-bottom: none; }
+  .badge-mes {
+    display: inline-block; padding: 4px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; background: #e0f6ff; color: var(--blue);
+  }
+  .badge-dia {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--cyan); color: white; font-weight: 700; font-size: 14px;
+  }
+  .actions { display: flex; gap: 6px; }
+  .empty-state { padding: 60px; text-align: center; color: var(--muted); }
+  .empty-state .emoji { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 15px; }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(10,22,40,.5); backdrop-filter: blur(4px);
+    z-index: 200; align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; animation: fadeIn .18s; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: white; border-radius: 18px; padding: 32px;
+    width: 440px; box-shadow: 0 24px 60px rgba(0,0,0,.2);
+    animation: slideUp .22s;
+  }
+  @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .modal-title { font-family: 'Syne',sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+  .form-input {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+    border-radius: 10px; font-size: 14px; font-family: 'DM Sans',sans-serif;
+    outline: none; transition: border .18s;
+  }
+  .form-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,174,239,.12); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
+
+  /* ── Historial ── */
+  .history-list { display: flex; flex-direction: column; gap: 0; }
+  .history-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 18px 24px; border-bottom: 1px solid #f1f5f9;
+    transition: background .15s;
+  }
+  .history-item:hover { background: #fafcff; }
+  .history-item:last-child { border-bottom: none; }
+  .history-dot {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--alt); display: flex; align-items: center;
+    justify-content: center; font-size: 16px; flex-shrink: 0; margin-top: 2px;
+  }
+  .history-accion { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .history-detalle { font-size: 13px; color: var(--muted); }
+  .history-fecha { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .history-empty { padding: 60px; text-align: center; color: var(--muted); }
+
+  /* ── PDF panel ── */
+  .pdf-panel {
+    background: white; border-radius: 18px; padding: 48px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px;
+  }
+  .pdf-icon {
+    width: 90px; height: 90px; border-radius: 22px;
+    background: linear-gradient(135deg, var(--blue), #00529b);
+    display: flex; align-items: center; justify-content: center; font-size: 40px;
+  }
+  .pdf-title { font-family: 'Syne',sans-serif; font-size: 26px; font-weight: 800; }
+  .pdf-desc { color: var(--muted); font-size: 15px; max-width: 420px; line-height: 1.6; }
+  .pdf-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--dark); color: white; padding: 14px 20px;
+    border-radius: 12px; font-size: 14px; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 999;
+    display: none; align-items: center; gap: 10px;
+    animation: slideRight .25s;
+  }
+  @keyframes slideRight { from { transform: translateX(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .toast.show { display: flex; }
+
+  /* ── Section ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .container { padding: 20px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    header { padding: 0 20px; }
+    .nav-bar { padding: 0 20px; }
+    .header-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div>
+    <div class="logo">Hiberus <span>·</span> Colombia</div>
+    <div class="header-sub">Calendario de Cumpleaños 2026</div>
+  </div>
+  <div class="header-right">
+    <button class="btn btn-outline" onclick="showSection('pdf')">📄 Descargar PDF</button>
+    <button class="btn btn-primary" onclick="openModal()">+ Agregar persona</button>
+  </div>
+</header>
+
+<!-- Nav -->
+<div class="nav-bar">
+  <button class="nav-tab active" onclick="showSection('base')" id="tab-base">🎂 Base de datos</button>
+  <button class="nav-tab" onclick="showSection('pdf')" id="tab-pdf">📄 Descargar PDF</button>
+  <button class="nav-tab" onclick="showSection('historial')" id="tab-historial">🕘 Historial de cambios</button>
+</div>
+
+<div class="container">
+
+  <!-- ══ SECCIÓN: BASE DE DATOS ══ -->
+  <div class="section active" id="section-base">
+    <div class="stats-row" id="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon blue">👥</div>
+        <div><div class="stat-value" id="stat-total">—</div><div class="stat-label">Total colaboradores</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon cyan">🎂</div>
+        <div><div class="stat-value" id="stat-mes">—</div><div class="stat-label">Cumpleaños este mes</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">📅</div>
+        <div><div class="stat-value" id="stat-prox">—</div><div class="stat-label">Próximos 30 días</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange">🏆</div>
+        <div><div class="stat-value" id="stat-mes-top">—</div><div class="stat-label">Mes con más cumpleaños</div></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Buscar por nombre…" oninput="filterTable()">
+      </div>
+      <select class="filter-select" id="mes-filter" onchange="filterTable()">
+        <option value="">Todos los meses</option>
+        <option value="1">Enero</option><option value="2">Febrero</option>
+        <option value="3">Marzo</option><option value="4">Abril</option>
+        <option value="5">Mayo</option><option value="6">Junio</option>
+        <option value="7">Julio</option><option value="8">Agosto</option>
+        <option value="9">Septiembre</option><option value="10">Octubre</option>
+        <option value="11">Noviembre</option><option value="12">Diciembre</option>
+      </select>
+      <button class="btn btn-ghost" onclick="clearFilters()">✕ Limpiar</button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-title">Listado de Colaboradores</div>
+        <span id="count-label" style="font-size:13px;color:var(--muted)"></span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Día</th>
+            <th>Nombre completo</th>
+            <th>Mes</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <tr><td colspan="5" class="empty-state"><div class="emoji">⏳</div><p>Cargando datos…</p></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN: PDF ══ -->
+  <div class="section" id="section-pdf">
+    <div class="pdf-panel">
+      <div class="pdf-icon">📄</div>
+      <div class="pdf-title">Calendario de Cumpleaños 2026</div>
+      <div class="pdf-desc">
+        Genera y descarga el calendario oficial de cumpleaños de Hiberus Colombia.
+        El PDF incluye las 12 páginas con todos los colaboradores actualizados.
+      </div>
+      <div class="pdf-actions">
+        <button class="btn btn-primary" style="font-size:16px;padding:14px 28px;" onclick="generarYDescargar(this)">
+          ⬇️ Generar y Descargar PDF
+        </button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">
+        El PDF se genera con los datos actuales de la base de datos
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN: HISTORIAL ══ -->
+  <div class="section" id="section-historial">
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-title">🕘 Historial de cambios</div>
+        <button class="btn btn-ghost btn-sm" onclick="loadHistorial()">↺ Actualizar</button>
+      </div>
+      <div class="history-list" id="history-list">
+        <div class="history-empty">Cargando historial…</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal agregar/editar -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Agregar colaborador</div>
+    <input type="hidden" id="edit-id">
+    <div class="form-group">
+      <label class="form-label">Nombre completo</label>
+      <input class="form-input" type="text" id="form-nombre" placeholder="Ej: JUAN DAVID HERNANDEZ RAMIREZ">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Día</label>
+        <input class="form-input" type="number" id="form-dia" min="1" max="31" placeholder="Ej: 15">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mes</label>
+        <select class="form-input" id="form-mes">
+          <option value="1">Enero</option><option value="2">Febrero</option>
+          <option value="3">Marzo</option><option value="4">Abril</option>
+          <option value="5">Mayo</option><option value="6">Junio</option>
+          <option value="7">Julio</option><option value="8">Agosto</option>
+          <option value="9">Septiembre</option><option value="10">Octubre</option>
+          <option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="savePersona()">💾 Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+const MESES = ["","Enero","Febrero","Marzo","Abril","Mayo","Junio",
+               "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
+let allData = [];
+
+// ── Navegación ────────────────────────────────────────────────────────────────
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+  if (name === 'historial') loadHistorial();
+  if (name === 'base') loadData();
+}
+
+// ── Cargar datos ──────────────────────────────────────────────────────────────
+async function loadData() {
+  try {
+    const res = await fetch('/api/personas');
+    allData = await res.json();
+    renderTable(allData);
+    renderStats(allData);
+  } catch(e) {
+    showToast('❌ Error conectando con el servidor', true);
+  }
+}
+
+function renderStats(data) {
+  const now = new Date();
+  const mesActual = now.getMonth() + 1;
+  const hoy = now.getDate();
+
+  document.getElementById('stat-total').textContent = data.length;
+
+  const esteMes = data.filter(r => r.mes === mesActual).length;
+  document.getElementById('stat-mes').textContent = esteMes;
+
+  // Próximos 30 días
+  let prox = 0;
+  data.forEach(r => {
+    const bDay = new Date(now.getFullYear(), r.mes - 1, r.dia);
+    if (bDay < now) bDay.setFullYear(now.getFullYear() + 1);
+    const diff = (bDay - now) / (1000*60*60*24);
+    if (diff <= 30) prox++;
+  });
+  document.getElementById('stat-prox').textContent = prox;
+
+  // Mes con más cumpleaños
+  const counts = {};
+  data.forEach(r => counts[r.mes] = (counts[r.mes]||0) + 1);
+  const topMes = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('stat-mes-top').textContent = topMes ? MESES[topMes[0]] : '—';
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById('table-body');
+  document.getElementById('count-label').textContent = data.length + ' personas';
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="emoji">🔍</div><p>No se encontraron resultados</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = data.map((r, i) => `
+    <tr>
+      <td style="color:var(--muted);font-size:12px">${i+1}</td>
+      <td><div class="badge-dia">${r.dia}</div></td>
+      <td style="font-weight:500">${capitalize(r.nombre)}</td>
+      <td><span class="badge-mes">${MESES[r.mes]}</span></td>
+      <td>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" onclick="openEdit(${r.id})">✏️ Editar</button>
+          <button class="btn btn-danger btn-sm" onclick="deletePersona(${r.id}, '${r.nombre.replace(/'/g,"\\'")}')">🗑️</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function capitalize(str) {
+  return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+}
+
+// ── Filtros ───────────────────────────────────────────────────────────────────
+function filterTable() {
+  const q = document.getElementById('search-input').value.toUpperCase();
+  const mes = parseInt(document.getElementById('mes-filter').value) || 0;
+  let filtered = allData;
+  if (q) filtered = filtered.filter(r => r.nombre.includes(q));
+  if (mes) filtered = filtered.filter(r => r.mes === mes);
+  renderTable(filtered);
+}
+
+function clearFilters() {
+  document.getElementById('search-input').value = '';
+  document.getElementById('mes-filter').value = '';
+  renderTable(allData);
+}
+
+// ── Modal ─────────────────────────────────────────────────────────────────────
+function openModal() {
+  document.getElementById('modal-title').textContent = 'Agregar colaborador';
+  document.getElementById('edit-id').value = '';
+  document.getElementById('form-nombre').value = '';
+  document.getElementById('form-dia').value = '';
+  document.getElementById('form-mes').value = '1';
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function openEdit(id) {
+  const r = allData.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('modal-title').textContent = 'Editar colaborador';
+  document.getElementById('edit-id').value = r.id;
+  document.getElementById('form-nombre').value = r.nombre;
+  document.getElementById('form-dia').value = r.dia;
+  document.getElementById('form-mes').value = r.mes;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+async function savePersona() {
+  const nombre = document.getElementById('form-nombre').value.trim();
+  const dia    = parseInt(document.getElementById('form-dia').value);
+  const mes    = parseInt(document.getElementById('form-mes').value);
+  const id     = document.getElementById('edit-id').value;
+
+  if (!nombre || !dia || dia < 1 || dia > 31) {
+    showToast('⚠️ Completa todos los campos correctamente', true); return;
+  }
+
+  const body = { nombre, dia, mes };
+  const url  = id ? `/api/personas/${id}` : '/api/personas';
+  const method = id ? 'PUT' : 'POST';
+
+  const res = await fetch(url, { method, headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  if (res.ok) {
+    closeModal();
+    loadData();
+    showToast(id ? '✅ Persona actualizada' : '✅ Persona agregada');
+  } else {
+    showToast('❌ Error al guardar', true);
+  }
+}
+
+async function deletePersona(id, nombre) {
+  if (!confirm(`¿Eliminar a ${capitalize(nombre)}?`)) return;
+  const res = await fetch(`/api/personas/${id}`, { method: 'DELETE' });
+  if (res.ok) { loadData(); showToast('🗑️ Persona eliminada'); }
+  else showToast('❌ Error al eliminar', true);
+}
+
+// ── PDF ───────────────────────────────────────────────────────────────────────
+async function generarYDescargar(btn) {
+  btn.disabled = true;
+  btn.textContent = '⏳ Generando PDF…';
+  try {
+    const res = await fetch('/api/generar-y-descargar', { method: 'POST' });
+    if (res.ok) {
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Hiberus_Calendario_Cumpleanos_2026.pdf';
+      a.click(); URL.revokeObjectURL(url);
+      showToast('✅ PDF descargado exitosamente');
+    } else { showToast('❌ Error generando el PDF', true); }
+  } catch(e) { showToast('❌ Error de conexión', true); }
+  btn.disabled = false;
+  btn.textContent = '⬇️ Generar y Descargar PDF';
+}
+
+// ── Historial ─────────────────────────────────────────────────────────────────
+async function loadHistorial() {
+  const list = document.getElementById('history-list');
+  list.innerHTML = '<div class="history-empty">Cargando…</div>';
+  try {
+    const res = await fetch('/api/historial');
+    const data = await res.json();
+    if (!data.length) {
+      list.innerHTML = '<div class="history-empty">📭 Aún no hay cambios registrados</div>'; return;
+    }
+    list.innerHTML = data.map(h => `
+      <div class="history-item">
+        <div class="history-dot">${h.accion.split(' ')[0]}</div>
+        <div>
+          <div class="history-accion">${h.accion}</div>
+          <div class="history-detalle">${h.detalle}</div>
+          <div class="history-fecha">🕐 ${h.fecha} · ${h.usuario}</div>
+        </div>
+      </div>
+    `).join('');
+  } catch(e) {
+    list.innerHTML = '<div class="history-empty">❌ Error cargando historial</div>';
+  }
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+function showToast(msg, isError=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = isError ? '#ef4444' : '#0a1628';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+loadData();
+</script>
+</body>
+</html>

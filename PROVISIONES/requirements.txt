@@ -1,0 +1,6 @@
+Bueno pezcado para el archivo se necesitan las siguientes librerias:
+
+streamlit
+pandas
+openpyxl
+pyxlsb
